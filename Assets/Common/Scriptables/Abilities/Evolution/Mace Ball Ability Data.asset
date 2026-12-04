@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mace Ball Ability Data
   m_EditorClassIdentifier: 
   type: 203
-  title: 尖刺铁球
-  description: 可爱的带刺伙伴
+  title: 雾刺铁球
+  description: 带刺的雾球伙伴
   icon: {fileID: 21300000, guid: afbccac59abb33247bb68223c8626582, type: 3}
   prefab: {fileID: 3128169338053202466, guid: e9c46b08cd0ab8d42822b40310707f9b, type: 3}
   isActiveAbility: 1

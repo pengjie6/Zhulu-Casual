@@ -258,7 +258,7 @@
         {
           "Type" : "Bool",
           "Key" : "Obfuscate_Fields",
-          "Value" : "True",
+          "Value" : "False",
           "Values" : null
         },
         {
@@ -433,7 +433,7 @@
     {
       "Type" : "Bool",
       "Key" : "Global_Enable_Obfuscation",
-      "Value" : "True",
+      "Value" : "False",
       "Values" : null
     }
   ]

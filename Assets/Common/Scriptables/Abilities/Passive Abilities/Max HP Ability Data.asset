@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Max HP Ability Data
   m_EditorClassIdentifier: 
   type: 103
-  title: 心之护符
-  description: 提升生命上限
+  title: 雾心护符
+  description: 提升雾命上限
   icon: {fileID: 21300000, guid: dcba4ec680d52404a854f60f363ec036, type: 3}
   prefab: {fileID: 5795888989804479914, guid: 2f1a6ab57a918ed498acc33a711c2c27, type: 3}
   isActiveAbility: 0

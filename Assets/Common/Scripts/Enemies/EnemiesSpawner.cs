@@ -114,7 +114,7 @@ namespace OctoberStudio
         {
             if (!isOffscreenTeleportEnabled) return;
 
-            // 被回收/销毁的敌人可能会以 Unity 假 null 的形式残留在列表里（复活、切场景后常见）
+            // 被回收/销毁的敌人可能会以 Unity 假 null 的形式残留在列表里（复苏、切场景后常见）
             for (int i = enemies.Count - 1; i >= 0; i--)
             {
                 if (enemies[i] == null) enemies.RemoveAt(i);

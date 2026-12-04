@@ -6,14 +6,14 @@ using UnityEngine.UI;
 namespace OctoberStudio.UI
 {
     /// <summary>
-    /// 大厅「看广告领奖励」按钮（jiliBtn）。
-    /// 点击后弹出激励视频确认框，用户看完广告后发放金币到持久化货币 "gold"，
-    /// 大厅的金币显示（Gold Indicator）会通过 onGoldAmountChanged 自动刷新。
+    /// 大厅「观雾境得馈赠」按钮（jiliBtn）。
+    /// 点击后弹出激励视频确认框，用户看完广告后发放雾晶到持久化货币 "gold"，
+    /// 大厅的雾晶显示（Gold Indicator）会通过 onGoldAmountChanged 自动刷新。
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class RewardAdGoldButton : MonoBehaviour
     {
-        [Tooltip("看完激励视频后发放的金币数量")]
+        [Tooltip("看完激励视频后发放的雾晶数量")]
         [SerializeField] int rewardAmount = 1000;
 
         [Tooltip("货币存档的 key，需要和 Currencies Database 中的一致")]
@@ -59,7 +59,7 @@ namespace OctoberStudio.UI
 
             if (currency == null)
             {
-                Debug.LogError($"[广告] 找不到货币存档 \"{currencySaveId}\"，金币发放失败");
+                Debug.LogError($"[广告] 找不到货币存档 \"{currencySaveId}\"，雾晶发放失败");
                 return;
             }
 
@@ -70,7 +70,7 @@ namespace OctoberStudio.UI
                 GameController.SaveManager.Save();
             }
 
-            Debug.Log($"[广告] 激励视频观看完成，发放 {rewardAmount} 金币，当前余额 {currency.Amount}");
+            Debug.Log($"[广告] 激励视频观看通关，发放 {rewardAmount} 雾晶，当前余额 {currency.Amount}");
         }
 
         private CurrencySave GetCurrency()

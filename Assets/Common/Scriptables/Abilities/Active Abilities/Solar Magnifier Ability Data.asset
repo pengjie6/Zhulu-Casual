@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Solar Magnifier Ability Data
   m_EditorClassIdentifier: 
   type: 9
-  title: 日光聚焦
-  description: 射出强力的太阳光线
+  title: 雾光聚焦
+  description: 聚焦雾中日光射出强芒
   icon: {fileID: 21300000, guid: c4ac29c7394f6bf47a67cdfb92999b25, type: 3}
   prefab: {fileID: 3459857695509158651, guid: dca1e126c4f292044898a3114e53ce78, type: 3}
   isActiveAbility: 1

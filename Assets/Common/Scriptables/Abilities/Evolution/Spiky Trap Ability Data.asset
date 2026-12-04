@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spiky Trap Ability Data
   m_EditorClassIdentifier: 
   type: 205
-  title: 尖刺陷阱
-  description: 用尖刺绘制爆炸符文
+  title: 雾刺陷阱
+  description: 以雾刺勾勒爆裂符文
   icon: {fileID: 21300000, guid: 8cc8ee46f71f2854b998534652d2b27b, type: 3}
   prefab: {fileID: 6787047396129160972, guid: 07a978f1fd9649748bee8c864bf04d4d, type: 3}
   isActiveAbility: 1

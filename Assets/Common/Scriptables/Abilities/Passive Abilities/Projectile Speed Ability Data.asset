@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Projectile Speed Ability Data
   m_EditorClassIdentifier: 
   type: 108
-  title: 风之扇
-  description: 提升弹道速度
+  title: 雾风扇
+  description: 提升雾弹速度
   icon: {fileID: 21300000, guid: e26748d24d9d3704680e4675d0140c19, type: 3}
   prefab: {fileID: 7816908637222287925, guid: c8481d262ca76214ebe5bd7a6d538b28, type: 3}
   isActiveAbility: 0

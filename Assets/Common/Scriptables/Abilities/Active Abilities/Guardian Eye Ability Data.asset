@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Guardian Eye Ability Data
   m_EditorClassIdentifier: 
   type: 1
-  title: 守护之眼
-  description: 对周围小范围造成伤害
+  title: 雾隐之眼
+  description: 对周身雾域造成侵蚀
   icon: {fileID: 21300000, guid: 43e89f4117adb7543a2adcc4e982d470, type: 3}
   prefab: {fileID: 6046089768498997805, guid: 7788118687ac2254e9574b5bcaf6d2ff, type: 3}
   isActiveAbility: 1

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Thunder Ring Ability Data
   m_EditorClassIdentifier: 
   type: 202
-  title: 雷霆之环
-  description: 从上方降下毁灭性的球状闪电
+  title: 雷雾之环
+  description: 自雾穹降下毁灭雷球
   icon: {fileID: 21300000, guid: 446ab47c09d6ec245bfd467a6de26e52, type: 3}
   prefab: {fileID: 924860060412471070, guid: 43f0ac2cddc68e54a94d3713d3a8dcf5, type: 3}
   isActiveAbility: 1

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currencies:
   - id: gold
-    name: 金币
+    name: 雾晶
     icon: {fileID: 21300000, guid: 05f378ff9ca9db843a4a433d68edd596, type: 3}
   - id: temp_gold
-    name: 金币
+    name: 雾晶
     icon: {fileID: 21300000, guid: 05f378ff9ca9db843a4a433d68edd596, type: 3}

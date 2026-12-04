@@ -21,7 +21,7 @@ namespace OctoberStudio
 
         public void SetLevelText(int levelNumber)
         {
-            levelText.text = $"等级 {levelNumber}";
+            levelText.text = $"阶位 {levelNumber}";
         }
     }
 }

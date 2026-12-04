@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Meteor Ability Data
   m_EditorClassIdentifier: 
   type: 206
-  title: 陨石
-  description: 从空中降下陨石雨
+  title: 雾陨星
+  description: 从雾穹召来陨星雨
   icon: {fileID: 21300000, guid: 96133003953070b4abc7f3ae2a6e4cdb, type: 3}
   prefab: {fileID: 8666185439850298685, guid: aeefd65d7a29fed4a96e4f711db3fc7b, type: 3}
   isActiveAbility: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeType: 4
   icon: {fileID: 21300000, guid: 4a5f03c47f7094549aef6dbcbb22d190, type: 3}
-  title: 复活
+  title: 复苏
   devStartLevel: -1
   levels:
   - cost: 1000

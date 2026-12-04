@@ -88,7 +88,7 @@ namespace OctoberStudio.UI
             var stage = stagesDatabase.GetStage(stageId);
 
             stageLabel.text = stage.DisplayName;
-            stageNumberLabel.text = $"第 {stageId + 1} 关";
+            stageNumberLabel.text = $"第 {stageId + 1} 层";
             stageIcon.sprite = stage.Icon;
 
             if(save.SelectedStageId > save.MaxReachedStageId)

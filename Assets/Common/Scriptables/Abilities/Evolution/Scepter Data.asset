@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Scepter Data
   m_EditorClassIdentifier: 
   type: 1100
-  title: 远古权杖
-  description: 发射强力的弹幕
+  title: 远古雾杖
+  description: 倾泻密集的雾弹幕
   icon: {fileID: 21300000, guid: 93e9dd16346d3b449977187799b746e6, type: 3}
   prefab: {fileID: 2827894307271079447, guid: 9dca4a3aab571e34985d1cc530a9387b, type: 3}
   isActiveAbility: 1

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Lightning Amulet Ability Data
   m_EditorClassIdentifier: 
   type: 2
-  title: 雷电护符
-  description: 从上方召唤雷电攻击
+  title: 雷雾护符
+  description: 引雷雾自天穹落下
   icon: {fileID: 21300000, guid: dee88c54be51e674fb9e4078c61d3cd9, type: 3}
   prefab: {fileID: 4750932732856416329, guid: c37d6662bf5c9b14cbd31a3cf83221c5, type: 3}
   isActiveAbility: 1

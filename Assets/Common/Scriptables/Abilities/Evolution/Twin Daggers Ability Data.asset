@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Twin Daggers Ability Data
   m_EditorClassIdentifier: 
   type: 208
-  title: 双生匕首
-  description: 一个怎么够？当然要两个
+  title: 雾生双刃
+  description: 一把怎够？雾中自有双刃
   icon: {fileID: 21300000, guid: 79c2e3db778351a4884e6c2605de53cb, type: 3}
   prefab: {fileID: 482132489447778548, guid: affb1c21d7e652040afe995b59f5b42e, type: 3}
   isActiveAbility: 1
