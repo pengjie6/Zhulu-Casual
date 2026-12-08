@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeType: 2
   icon: {fileID: 21300000, guid: 6c0287f4a16152145b8d9dc446a2be3b, type: 3}
-  title: 雾愈
+  title: 草药包
   devStartLevel: -1
   levels:
   - cost: 200

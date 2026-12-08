@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Flying Dagger Ability Data
   m_EditorClassIdentifier: 
   type: 8
-  title: 雾影刀
-  description: 甩出旋转的雾影雾影刀
+  title: 行囊短刃
+  description: 甩出旋转的行囊短刃
   icon: {fileID: 21300000, guid: b24b88b28c170c541bd1ba7328631066, type: 3}
   prefab: {fileID: 2508247732540034436, guid: 96b489f6283cc1f4a8f703293f1c971b, type: 3}
   isActiveAbility: 1

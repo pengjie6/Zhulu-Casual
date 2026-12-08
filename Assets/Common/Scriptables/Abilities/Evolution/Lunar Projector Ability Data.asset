@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Lunar Projector Ability Data
   m_EditorClassIdentifier: 
   type: 209
-  title: 月雾投射器
-  description: 投射数道环绕的月雾光束
+  title: 月华投射器
+  description: 投射数道环绕的月华光束
   icon: {fileID: 21300000, guid: 541dccf93836cd94e9c6898448aafb42, type: 3}
   prefab: {fileID: 1516608455621187079, guid: ac96fd12e1451bf4ebdd339628978cce, type: 3}
   isActiveAbility: 1

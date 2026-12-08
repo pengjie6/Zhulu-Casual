@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 雾甲
+  m_text: 行囊护甲
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: -1362382178054292002, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
@@ -74,8 +74,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4281867277
+  m_fontColor: {r: 0.22, g: 0.11, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -359,8 +359,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4281867277
+  m_fontColor: {r: 0.22, g: 0.11, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -597,8 +597,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4281867277
+  m_fontColor: {r: 0.22, g: 0.11, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -859,8 +859,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4281867277
+  m_fontColor: {r: 0.22, g: 0.11, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

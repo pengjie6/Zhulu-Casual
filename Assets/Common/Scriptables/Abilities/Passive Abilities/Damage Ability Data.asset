@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Damage Ability Data
   m_EditorClassIdentifier: 
   type: 102
-  title: 雾力护手
-  description: 提升总体雾伤
+  title: 行囊护手
+  description: 提升总体伤害
   icon: {fileID: 21300000, guid: c26cc51a8aa4c13408c720657c599338, type: 3}
   prefab: {fileID: 2334075227648824738, guid: ead69ec3e02cc2e449a67317299703df, type: 3}
   isActiveAbility: 0

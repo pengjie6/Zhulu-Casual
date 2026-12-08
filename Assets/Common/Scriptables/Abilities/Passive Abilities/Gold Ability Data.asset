@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Gold Ability Data
   m_EditorClassIdentifier: 
   type: 111
-  title: 雾金圣杯
-  description: 增加获得的雾晶
+  title: 旅资圣杯
+  description: 增加获得的旅资
   icon: {fileID: 21300000, guid: b4e7b46556a43e446a743d70e4e2d178, type: 3}
   prefab: {fileID: 122745898579924258, guid: 04f1283494bebfe479049653dcf5d87a, type: 3}
   isActiveAbility: 0

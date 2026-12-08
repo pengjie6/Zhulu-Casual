@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Sacred Blade Data
   m_EditorClassIdentifier: 
   type: 1101
-  title: 雾光圣剑
-  description: 以金雾波斩击敌影
+  title: 暖阳圣剑
+  description: 以金光波斩击拦路险关兽
   icon: {fileID: 21300000, guid: 02c0d6f7c0ea188409e71d7d27d28349, type: 3}
   prefab: {fileID: 5349004258488764192, guid: d540abc1bc5b9654b8c75bfb2ecc2210, type: 3}
   isActiveAbility: 1

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Damage Reduction Ability Data
   m_EditorClassIdentifier: 
   type: 107
-  title: 雾盾
-  description: 减轻所受侵蚀
+  title: 行囊盾
+  description: 减轻所受伤害
   icon: {fileID: 21300000, guid: 64917bb6cfcc63a4495308648c35a137, type: 3}
   prefab: {fileID: 9093015508192957762, guid: 14873e52654f8d74cb06443e5f7a6a5e, type: 3}
   isActiveAbility: 0

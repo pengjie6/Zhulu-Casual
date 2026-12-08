@@ -369,7 +369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 雾音
+  m_text: 旅途音
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: f0a1c3d47b8e4f2a9c6d51e8b37a02c9, type: 2}
@@ -646,8 +646,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4281867277
+  m_fontColor: {r: 0.22, g: 0.11, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1526,7 +1526,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 雾停
+  m_text: 歇脚
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: f0a1c3d47b8e4f2a9c6d51e8b37a02c9, type: 2}
@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 离境
+  m_text: 离途
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: f0a1c3d47b8e4f2a9c6d51e8b37a02c9, type: 2}
@@ -1821,8 +1821,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283251991
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.30, a: 1}
+    rgba: 4294635729
+  m_fontColor: {r: 0.98, g: 0.94, b: 0.82, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1946,7 +1946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 雾响
+  m_text: 旅途音效
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: f0a1c3d47b8e4f2a9c6d51e8b37a02c9, type: 2}
@@ -2458,7 +2458,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90fd927c3fd112d449e096e661ec3bd4, type: 3}
---- !u!114 &5463197864780296792 stripped
+--- !u!114 &5463197864780296792
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6315961909074667142, guid: 90fd927c3fd112d449e096e661ec3bd4,
     type: 3}
@@ -2470,7 +2470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84aff293857c18e4e83232beace894be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &6039707208580773780 stripped
+--- !u!224 &6039707208580773780
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5739479091229188938, guid: 90fd927c3fd112d449e096e661ec3bd4,
     type: 3}
@@ -2924,13 +2924,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90fd927c3fd112d449e096e661ec3bd4, type: 3}
---- !u!224 &7824209172002475055 stripped
+--- !u!224 &7824209172002475055
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5739479091229188938, guid: 90fd927c3fd112d449e096e661ec3bd4,
     type: 3}
   m_PrefabInstance: {fileID: 2536534956557004645}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8400718527886772707 stripped
+--- !u!114 &8400718527886772707
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6315961909074667142, guid: 90fd927c3fd112d449e096e661ec3bd4,
     type: 3}

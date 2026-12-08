@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Void Star Ability Data
   m_EditorClassIdentifier: 
   type: 200
-  title: 虚雾之眼之星
-  description: 无尽环绕，造成更高侵蚀
+  title: 墟途之星
+  description: 无尽环绕，造成更高伤害
   icon: {fileID: 21300000, guid: 994260112a138d7429ef45abb62a600a, type: 3}
   prefab: {fileID: 8699148400794714863, guid: 217852fdde3768b44aa28fa5977785dc, type: 3}
   isActiveAbility: 1

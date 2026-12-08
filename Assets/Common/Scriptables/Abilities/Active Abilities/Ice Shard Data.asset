@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Ice Shard Data
   m_EditorClassIdentifier: 
   type: 4
-  title: 霜雾锥
-  description: 射出霜雾霜雾锥贯穿敌影
+  title: 寒霜棱锥
+  description: 射出寒霜棱锥贯穿拦路险关兽
   icon: {fileID: 21300000, guid: 0700ef6a20c782f49927467fc59fe412, type: 3}
   prefab: {fileID: 5201831521697468584, guid: 5e520e21ec743914684cec0903e7c54f, type: 3}
   isActiveAbility: 1
