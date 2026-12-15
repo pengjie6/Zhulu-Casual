@@ -101,14 +101,14 @@ namespace OctoberStudio.UI
                     upgradeButton.interactable = false;
                     upgradeButton.image.sprite = selectedButtonSprite;
 
-                    buttonText.text = "已择";
+                    buttonText.text = "已同行";
 
                 } else
                 {
                     upgradeButton.interactable = true;
                     upgradeButton.image.sprite = enabledButtonSprite;
 
-                    buttonText.text = "择取";
+                    buttonText.text = "同行";
                 }
             }
             else

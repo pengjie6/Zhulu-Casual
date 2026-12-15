@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Size Ability Data
   m_EditorClassIdentifier: 
   type: 109
-  title: 行粮豆
+  title: 苔粮豆
   description: 扩大绝技范围
   icon: {fileID: 21300000, guid: f8cf4cf051469dd4890f673607a63503, type: 3}
   prefab: {fileID: 2691010005890854320, guid: 3f094f4ad417f0140b8f7d116b0e58de, type: 3}

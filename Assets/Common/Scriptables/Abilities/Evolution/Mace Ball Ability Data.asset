@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mace Ball Ability Data
   m_EditorClassIdentifier: 
   type: 203
-  title: 荆棘铁球
-  description: 布满荆棘的护路铁球
+  title: 苔棘铁球
+  description: 布满苔棘的护路铁球
   icon: {fileID: 21300000, guid: afbccac59abb33247bb68223c8626582, type: 3}
   prefab: {fileID: 3128169338053202466, guid: e9c46b08cd0ab8d42822b40310707f9b, type: 3}
   isActiveAbility: 1

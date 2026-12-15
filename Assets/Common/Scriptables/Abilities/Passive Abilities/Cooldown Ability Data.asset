@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 105
   title: 时序沙漏
-  description: 缩短行囊绝技冷却
+  description: 缩短苔囊绝技冷却
   icon: {fileID: 21300000, guid: 0d8a147d40baeee40b67492d75694437, type: 3}
   prefab: {fileID: 6529486900185581019, guid: 8515069691b5ce04ab0103bcd493c550, type: 3}
   isActiveAbility: 0

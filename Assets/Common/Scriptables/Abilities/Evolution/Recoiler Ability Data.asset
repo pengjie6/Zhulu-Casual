@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 207
   title: 疾风旋镖
-  description: 掷出强化归途旋镖
+  description: 掷出强化归谷旋镖
   icon: {fileID: 21300000, guid: 94d5132492f5d6a43899713c4cf1e666, type: 3}
   prefab: {fileID: 2769290797171051951, guid: dcb08d2e8637f2b4988c1c7a8c18c9ca, type: 3}
   isActiveAbility: 1

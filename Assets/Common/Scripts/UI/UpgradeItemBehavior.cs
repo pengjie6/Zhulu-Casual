@@ -60,11 +60,11 @@ namespace OctoberStudio.Upgrades.UI
         {
             if(UpgradeLevelId >= Data.LevelsCount - 1)
             {
-                levelLabel.text = "圆满";
+                levelLabel.text = "至境";
             }
             else
             {
-                levelLabel.text = $"阶位 {UpgradeLevelId + 1}";
+                levelLabel.text = $"境界 {UpgradeLevelId + 1}";
             }
             
             titleLabel.text = Data.Title;

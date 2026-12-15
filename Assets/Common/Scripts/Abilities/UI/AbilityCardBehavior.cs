@@ -68,17 +68,17 @@ namespace OctoberStudio.Abilities.UI
             if (abilityData.IsEvolution)
             {
                 levelBackgroundImage.color = levelBackgroundEvoColor;
-                levelText.text = $"蜕变";
+                levelText.text = $"破茧";
             }
             else if(level == -1 || abilityData.IsEndgameAbility)
             {
                 levelBackgroundImage.color = levelBackgroundNewColor;
-                levelText.text = $"新悟！";
+                levelText.text = $"彻悟！";
             }
             else
             {
                 levelBackgroundImage.color = levelBackgroundColor;
-                levelText.text = $"阶位 {level + 2}";
+                levelText.text = $"境界 {level + 2}";
             }
 
             if (abilityData.IsEvolution)

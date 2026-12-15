@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Steel Sword Data
   m_EditorClassIdentifier: 
   type: 1001
-  title: 精钢行剑
+  title: 精钢苔剑
   description: 以精钢剑斩击前方
   icon: {fileID: 21300000, guid: f75bf02f0e4a26946a94de1178ad1352, type: 3}
   prefab: {fileID: 5349004258488764192, guid: 1fb009b476592b649aae6523123f1897, type: 3}

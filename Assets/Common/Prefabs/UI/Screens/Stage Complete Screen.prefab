@@ -530,7 +530,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '险关
+  m_text: '幽谷
 
     通关'
   m_isRightToLeft: 0

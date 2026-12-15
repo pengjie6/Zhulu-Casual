@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Duration Ability Data
   m_EditorClassIdentifier: 
   type: 110
-  title: 行囊宝珠
+  title: 苔囊宝珠
   description: 延长主动绝技持续
   icon: {fileID: 21300000, guid: b3ada9c4069470e4f93e0582cd68958b, type: 3}
   prefab: {fileID: 5914348009851691356, guid: dda15d7e41b15c94e9bff3cf62765105, type: 3}

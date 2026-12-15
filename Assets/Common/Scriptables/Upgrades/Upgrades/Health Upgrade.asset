@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeType: 1
   icon: {fileID: 21300000, guid: 2deb6e762eff10748b0caa8e6f3976b5, type: 3}
-  title: 行囊体魄
+  title: 苔囊体魄
   devStartLevel: -1
   levels:
   - cost: 200

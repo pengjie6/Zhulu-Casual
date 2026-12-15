@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Meteor Ability Data
   m_EditorClassIdentifier: 
   type: 206
-  title: 坠阳星
+  title: 坠萤星
   description: 从天穹召来陨星雨
   icon: {fileID: 21300000, guid: 96133003953070b4abc7f3ae2a6e4cdb, type: 3}
   prefab: {fileID: 8666185439850298685, guid: aeefd65d7a29fed4a96e4f711db3fc7b, type: 3}
