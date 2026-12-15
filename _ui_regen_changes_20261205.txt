@@ -380,3 +380,28 @@ Assets/Common/Textures/noise.png
 - 修复：从最初备份 _bak_reskin_20261205 取原图（帧布局与原版逐字节同构），仅将冷色（青/蓝/紫）像素色相迁移到暖金琥珀，alpha 与每帧轮廓完全保留；脚本内断言校验 alpha 数组与逐帧 bbox 与原版一致。
 - 其余 50 张 VFX 经核实均为 Sprites 模式（sprites 列表为空，整图显示）或 tiles=1，不受影响。
 - 验收：313/313 尺寸与两份备份一致；meta/cs/Editor/OPS/受保护配置 0 改动；未推送 git。
+- 2026-12-10：按截图反馈重画侧边栏按钮图标 Assets/AdSDK/AdSDK/Resources/侧边栏 (2).png（54x58 不变）：箭头改为三条杠菜单图标，暖色圆底金棕描边保留；.meta 未动。另：StarkBuilderSetting.asset 的 _appId 变更是用户自行在 Unity 构建面板切换新应用所致，非本次改动。
+- 2026-12-10 第二轮：游戏内 6 个黑椭圆圈 -> 根因是多切片精灵图（spriteMode:2，SpriteRenderer 引用单帧切片，如 Mace Ball 巨锤 3 帧 512x512）。此前重画把图案画满整张画布，切片只取到碎片。扫描共 13 张多切片图（3 张上次已修），本轮从 _bak_reskin 取原图仅做冷色->暖金色相迁移修复 10 张：boulder/earth_spike/honey_blob/mace_ball/meteor/rusty_sword/shade_projectile/shade_spiky_projectile/sword_slash/void_sphere；断言 alpha 与逐帧 bbox 与原版一致。验收：626 次尺寸比对 0 失配，meta/cs 0 改动。
+- 2026-12-10 第三轮：6 个暗圈仍未消失。查明 vfx_circle.png 在预制体中以「纯黑 45% 透明」渲染（金币/磁铁拾取光晕、滚石/巨锤脚下圆底、流星落点），原版是实心软圆盘（覆盖 78%、峰值 alpha 96），此前被误画成细圆圈（覆盖 2.8%）导致显示为黑圈。fix_vfx_circle.py 恢复为柔和径向圆盘（半径 0.39W，峰值 alpha 54，覆盖率 35%），使黑色叠加后仅约 9% 暗度。
+
+[2026-12-10] 修复「局内 6 个黑圈」
+根因：regen_vfx_v3.py 的关键词分支没匹配到 4 张图，落进 else 兜底，被画成「6 个圆点正六边形 + 白心」。
+其中 vfx_corner_gradient 被 Spotlight.prefab 的 Shadow 以「近黑色 + alpha0.96 + Tiled 5x10」使用，
+且 Spotlight 挂在 Main Camera 下（跟随相机），于是 6 个圆点变成屏幕上固定的 6 个黑椭圆。
+已从 _bak_reskin_20261205 原样恢复（md5 与备份一致，.meta 未改）：
+  Common/Sprites/VFX/vfx_corner_gradient.png
+  Common/Sprites/VFX/vfx_heal.png      (治疗十字，原本被画成六点)
+  Common/Sprites/VFX/vfx_rune.png      (五角星符文，原本被画成六点)
+  Common/Sprites/VFX/vfx_spiky_trail.png (尖刺拖尾，原本被画成六点)
+另新增诊断脚本（仅编辑器，用完可删）：Assets/_Diag/Editor/DiagCenterBlobs.cs
+
+[2026-12-10] 新增三个时机的插屏广告（备份：_bak_ad_hooks_20261210/）
+  - StageCompleteScreen.Show() 开头：胜利弹出结算时 ShowInterstitialAd()
+  - StageFailedScreen.Show() 开头：失败弹出界面时 ShowInterstitialAd()
+  - MainMenuScreenBehavior.ShowSettings()：主菜单点击设置按钮时 ShowInterstitialAd()
+  均为无回调版本（TikTokPlatform 内置 15 秒启动保护 / 30 秒间隔保护 / 未加载自动跳过），仅各加 2 行。
+
+[2026-12-10] 失败插屏时机修正（按用户澄清：死亡后未点复苏、点离境才算失败）
+  - 撤回 StageFailedScreen.Show() 里的插屏调用
+  - 改为 ExitButtonClick()：点离境按钮 → ShowInterstitialAd(ExitToMainMenu, ExitToMainMenu)，
+    广告关闭或失败都继续返回主菜单；点复苏则不走失败插屏（仍走原复苏插屏逻辑）

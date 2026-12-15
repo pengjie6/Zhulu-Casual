@@ -26,6 +26,10 @@ namespace OctoberStudio.UI
 
         public void Show(UnityAction onFinish = null)
         {
+            // 胜利时播放插屏广告（无回调版本，失败只打日志不影响结算流程）
+            var adManager = AdManager.Instance;
+            if (adManager != null) adManager.ShowInterstitialAd();
+
             canvasGroup.alpha = 0;
             canvasGroup.DoAlpha(1f, 0.3f).SetUnscaledTime(true).SetOnFinish(onFinish);
 

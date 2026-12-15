@@ -150,6 +150,22 @@ namespace OctoberStudio.UI
         private void ExitButtonClick()
         {
             GameController.AudioManager.PlaySound(AudioManager.BUTTON_CLICK_HASH);
+
+            // 死亡后未点复苏、直接离境 = 真正失败，返回主菜单前播放插屏广告。
+            // 广告关闭（onClose）或没能展示（onFail）都继续返回主菜单，不卡流程。
+            var adManager = AdManager.Instance;
+            if (adManager == null)
+            {
+                ExitToMainMenu();
+                return;
+            }
+
+            exitButton.interactable = false;
+            adManager.ShowInterstitialAd(ExitToMainMenu, (message) => ExitToMainMenu());
+        }
+
+        private void ExitToMainMenu()
+        {
             Time.timeScale = 1;
             StageController.ReturnToMainMenu();
 

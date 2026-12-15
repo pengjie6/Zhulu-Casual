@@ -64,6 +64,10 @@ namespace OctoberStudio.UI
         {
             GameController.AudioManager.PlaySound(AudioManager.BUTTON_CLICK_HASH);
 
+            // 点击设置按钮时播放插屏广告
+            var adManager = AdManager.Instance;
+            if (adManager != null) adManager.ShowInterstitialAd();
+
             lobbyWindow.Close();
             settingsWindow.Open();
         }
