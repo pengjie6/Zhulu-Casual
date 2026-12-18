@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Rolling Stone Data
   m_EditorClassIdentifier: 
   type: 3
-  title: 滚石苔囊
-  description: 滚动前行的护谷石
+  title: 滚石雪囊
+  description: 滚动前行的护雪石
   icon: {fileID: 21300000, guid: 5d17e3fe7deb3c449b42f69343d16183, type: 3}
   prefab: {fileID: 3128169338053202466, guid: 565cc53bad5258c4984210d9f55ab7b2, type: 3}
   isActiveAbility: 1

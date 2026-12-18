@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Guardian Eye Ability Data
   m_EditorClassIdentifier: 
   type: 1
-  title: 巡谷鸢眼
-  description: 巡视周身并击退拦谷兽
+  title: 巡雪鹰眼
+  description: 巡视周身并击退雪原兽
   icon: {fileID: 21300000, guid: 43e89f4117adb7543a2adcc4e982d470, type: 3}
   prefab: {fileID: 6046089768498997805, guid: 7788118687ac2254e9574b5bcaf6d2ff, type: 3}
   isActiveAbility: 1

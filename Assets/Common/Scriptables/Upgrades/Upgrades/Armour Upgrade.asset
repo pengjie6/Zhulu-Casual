@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeType: 0
   icon: {fileID: 21300000, guid: defd5000544285c42b4e1ae97fedaa5d, type: 3}
-  title: 苔囊护甲
+  title: 雪囊护甲
   devStartLevel: -1
   levels:
   - cost: 200

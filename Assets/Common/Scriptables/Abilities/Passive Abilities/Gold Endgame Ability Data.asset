@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Gold Endgame Ability Data
   m_EditorClassIdentifier: 
   type: 2002
-  title: 谷晶
-  description: 赠你一捧谷晶！
+  title: 雪晶
+  description: 赠你一捧雪晶！
   icon: {fileID: 21300000, guid: c12e57be36f9dc244a7fbd2a51657677, type: 3}
   prefab: {fileID: 7203766295210942642, guid: c66b22e19152c8e4898c7b1f00e36357, type: 3}
   isActiveAbility: 0

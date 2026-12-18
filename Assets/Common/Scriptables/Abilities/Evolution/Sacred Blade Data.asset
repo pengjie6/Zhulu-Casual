@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1101
   title: 暖灯圣剑
-  description: 以金光波斩击拦谷兽
+  description: 以金光波斩击雪原兽
   icon: {fileID: 21300000, guid: 02c0d6f7c0ea188409e71d7d27d28349, type: 3}
   prefab: {fileID: 5349004258488764192, guid: d540abc1bc5b9654b8c75bfb2ecc2210, type: 3}
   isActiveAbility: 1

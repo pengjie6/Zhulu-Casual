@@ -1,0 +1,369 @@
+克难勇踏征途 — Q版雪原萌兽远征 换皮改动清单
+日期：2026-12-18
+备份：_Backup/克难勇踏征途_换皮前_20261218_100652/（Assets 2603 文件 + ProjectSettings 23 文件，95MB）
+改动文件总数：284（PNG 268 + 文本 15 + ProjectSettings 1）
+未推送 git（本次未执行任何 git 命令）。
+
+=== 主题 ===
+幽谷奇遇行记 -> 克难勇踏征途；玩法/波次/升级数值/Scriptable 数值零改动。
+Q版雪原萌兽：敌人改冷蓝雪怪系、主角改披风小勇者冷色、草地改雪原、石地改冰面；
+UI 木牌+冷蓝白底、暖橙火把对比；色板冷蓝白 + 暖橙。生图方式：本地 PIL/numpy HSV 色彩重映射（零额度消耗，未用 Pollinations）。
+
+=== 验收（全部 PASS） ===
+Characters 36 主图 + Wizard 8 帧尺寸逐张一致；Stage 全部(含 *_mask) alpha 逐像素一致。
+UI 张数：Abilities 38/38、Generic 38/38、Main Menu 11/11、Upgrades 8/8。
+广告钩子 3 文件（AdManager/TikTokPlatform/AdConfirm）diff 为零；AppId/视频/插屏 ID 原样；TickTokDefine.cs 原样。
+productName = 克难勇踏征途；旧词（幽谷/苔痕/谷晶/探谷境/奇遇行记等）全量 grep 零残留。
+Audio/字体 diff 为零；全部 .cs 仅 RewardAdGoldButton.cs 的文案字符串变动（代码逻辑零改动）。
+Scriptable 数值字段 diff 为零（仅 title/name/description/displayName 文案变动）；Abilities 图标 guid 引用一一对应。
+.meta guid 全部不变；OPS 97 文件未触碰；tt-minigame（工程根 20 文件）与 game.json 未改动。
+
+=== 命名映射 ===
+幽谷奇遇行记 -> 克难勇踏征途
+苔痕旅人 -> 雪绒旅人
+谷晶 / 谷晶圣杯 -> 雪晶 / 雪晶圣杯
+探谷境 -> 探雪境
+幽谷苔径 -> 雪境征途
+幽谷之星 / 幽谷之眼 -> 雪境之星 / 冰原之眼
+踏入幽谷 / 继续未竟的幽谷行？ -> 踏上雪境 / 继续未竟的征途？
+（logo 副标题「苔径探幽·谷雾同行」重绘为「雪原远征·勇踏征途」）
+
+=== PNG 改动（268）===
+Assets/Common/Sprites/Characters/Wizard Crimson/wizard_defeat.png
+Assets/Common/Sprites/Characters/Wizard Crimson/wizard_idle.png
+Assets/Common/Sprites/Characters/Wizard Crimson/wizard_revive.png
+Assets/Common/Sprites/Characters/Wizard Crimson/wizard_walk_new.png
+Assets/Common/Sprites/Characters/Wizard/wizard_defeat.png
+Assets/Common/Sprites/Characters/Wizard/wizard_idle.png
+Assets/Common/Sprites/Characters/Wizard/wizard_revive.png
+Assets/Common/Sprites/Characters/Wizard/wizard_walk_new.png
+Assets/Common/Sprites/Characters/enemy_bat.png
+Assets/Common/Sprites/Characters/enemy_bat_shade.png
+Assets/Common/Sprites/Characters/enemy_bell.png
+Assets/Common/Sprites/Characters/enemy_bell_attack.png
+Assets/Common/Sprites/Characters/enemy_bug.png
+Assets/Common/Sprites/Characters/enemy_crab.png
+Assets/Common/Sprites/Characters/enemy_crab_burrowing.png
+Assets/Common/Sprites/Characters/enemy_crab_charging.png
+Assets/Common/Sprites/Characters/enemy_eye.png
+Assets/Common/Sprites/Characters/enemy_fire_slime.png
+Assets/Common/Sprites/Characters/enemy_hand.png
+Assets/Common/Sprites/Characters/enemy_hand_emerging.png
+Assets/Common/Sprites/Characters/enemy_jellyfish.png
+Assets/Common/Sprites/Characters/enemy_jellyfish_purple.png
+Assets/Common/Sprites/Characters/enemy_jellyfish_shade.png
+Assets/Common/Sprites/Characters/enemy_jellyfish_shade_attack.png
+Assets/Common/Sprites/Characters/enemy_mask.png
+Assets/Common/Sprites/Characters/enemy_mask_charging.png
+Assets/Common/Sprites/Characters/enemy_mega_slime.png
+Assets/Common/Sprites/Characters/enemy_mega_slime_charging.png
+Assets/Common/Sprites/Characters/enemy_mega_slime_summoning.png
+Assets/Common/Sprites/Characters/enemy_plant.png
+Assets/Common/Sprites/Characters/enemy_pumpkin.png
+Assets/Common/Sprites/Characters/enemy_queen_attack.png
+Assets/Common/Sprites/Characters/enemy_queen_shooting.png
+Assets/Common/Sprites/Characters/enemy_queen_wasp.png
+Assets/Common/Sprites/Characters/enemy_shade.png
+Assets/Common/Sprites/Characters/enemy_shade_spawning.png
+Assets/Common/Sprites/Characters/enemy_slime.png
+Assets/Common/Sprites/Characters/enemy_slime_spawning.png
+Assets/Common/Sprites/Characters/enemy_stag_beetle.png
+Assets/Common/Sprites/Characters/enemy_vampire.png
+Assets/Common/Sprites/Characters/enemy_vampire_shade.png
+Assets/Common/Sprites/Characters/enemy_void_charging.png
+Assets/Common/Sprites/Characters/enemy_void_teleporting.png
+Assets/Common/Sprites/Characters/enemy_wasp.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_bell.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_crab.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_mask.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_mega_slime.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_queen_wasp.png
+Assets/Common/Sprites/Editor/Enemies/editor_boss_void.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_bat.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_bat_shade.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_bug.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_eye.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_fire_slime.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_hand.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_jellyfish_purple.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_jellyfish_red.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_plant.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_pumpkin.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_shade.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_shade_jellyfish.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_slime.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_stag.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_vampire.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_vampire_shade.png
+Assets/Common/Sprites/Editor/Enemies/editor_enemy_wasp.png
+Assets/Common/Sprites/Items/icon_gem_blue.png
+Assets/Common/Sprites/Items/icon_gem_green.png
+Assets/Common/Sprites/Items/icon_gem_orange.png
+Assets/Common/Sprites/Items/icon_gem_purple.png
+Assets/Common/Sprites/Items/item_bomb.png
+Assets/Common/Sprites/Items/item_chest.png
+Assets/Common/Sprites/Items/item_coin.png
+Assets/Common/Sprites/Items/item_food.png
+Assets/Common/Sprites/Items/item_magnet.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_corner_down_left.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_corner_down_right.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_corner_up_left.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_corner_up_right.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_darkest.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_down.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_left.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_right.png
+Assets/Common/Sprites/Stage/Stage 1/back_grass_up.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone_corner.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone_down.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone_down_mask.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone_up.png
+Assets/Common/Sprites/Stage/Stage 2/back_stone_up_mask.png
+Assets/Common/Sprites/Stage/Stage 2/background_stone_left.png
+Assets/Common/Sprites/Stage/Stage 2/background_stone_left_mask.png
+Assets/Common/Sprites/Stage/Stage 2/background_stone_right.png
+Assets/Common/Sprites/Stage/Stage 2/background_stone_right_mask.png
+Assets/Common/Sprites/Stage/Stage Prop/prop_bush.png
+Assets/Common/Sprites/Stage/Stage Prop/prop_stone.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_bean.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_blade.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_book.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_boomerang.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_chalice.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_coin.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_dagger.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_fan.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_fireball.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_gauntlet.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_gazer.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_heal.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_hourglass.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_hp.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_ice.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_lightning.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_mace.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_magnet.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_meteor.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_moon.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_orb.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_protector.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_recoiler.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_rune.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_scepter.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_shield.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_stakes.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_star.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_stone.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_sun.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_sword.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_thunder_ring.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_trap.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_twin_daggers.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_vitality.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_void_star.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_wand.png
+Assets/Common/Sprites/UI/Abilities/ui_ab_wings.png
+Assets/Common/Sprites/UI/Char Select/Characters/ui_char_mage.png
+Assets/Common/Sprites/UI/Char Select/Characters/ui_char_wizard.png
+Assets/Common/Sprites/UI/Char Select/ui_damage.png
+Assets/Common/Sprites/UI/Char Select/ui_health.png
+Assets/Common/Sprites/UI/Chest/ui_chest_opening.png
+Assets/Common/Sprites/UI/Chest/ui_circle_glow.png
+Assets/Common/Sprites/UI/Chest/ui_spark_vfx.png
+Assets/Common/Sprites/UI/Chest/ui_window_frame.png
+Assets/Common/Sprites/UI/Chest/ui_window_gradient.png
+Assets/Common/Sprites/UI/Generic/ui_arrow_decor.png
+Assets/Common/Sprites/UI/Generic/ui_arrow_spin.png
+Assets/Common/Sprites/UI/Generic/ui_button_background.png
+Assets/Common/Sprites/UI/Generic/ui_button_blue.png
+Assets/Common/Sprites/UI/Generic/ui_button_brown.png
+Assets/Common/Sprites/UI/Generic/ui_button_gray.png
+Assets/Common/Sprites/UI/Generic/ui_button_green.png
+Assets/Common/Sprites/UI/Generic/ui_button_purple.png
+Assets/Common/Sprites/UI/Generic/ui_button_red.png
+Assets/Common/Sprites/UI/Generic/ui_button_yellow.png
+Assets/Common/Sprites/UI/Generic/ui_circle.png
+Assets/Common/Sprites/UI/Generic/ui_circle_soft.png
+Assets/Common/Sprites/UI/Generic/ui_clear.png
+Assets/Common/Sprites/UI/Generic/ui_coin.png
+Assets/Common/Sprites/UI/Generic/ui_coin_spin.png
+Assets/Common/Sprites/UI/Generic/ui_corner_frame.png
+Assets/Common/Sprites/UI/Generic/ui_death.png
+Assets/Common/Sprites/UI/Generic/ui_game_icon.png
+Assets/Common/Sprites/UI/Generic/ui_item_background.png
+Assets/Common/Sprites/UI/Generic/ui_pause.png
+Assets/Common/Sprites/UI/Generic/ui_pillar_gradient.png
+Assets/Common/Sprites/UI/Generic/ui_progress_big.png
+Assets/Common/Sprites/UI/Generic/ui_progress_big_fill.png
+Assets/Common/Sprites/UI/Generic/ui_progress_small.png
+Assets/Common/Sprites/UI/Generic/ui_progress_small_fill.png
+Assets/Common/Sprites/UI/Generic/ui_settings.png
+Assets/Common/Sprites/UI/Generic/ui_square.png
+Assets/Common/Sprites/UI/Generic/ui_square_bottom_pivot.png
+Assets/Common/Sprites/UI/Generic/ui_square_rounded.png
+Assets/Common/Sprites/UI/Generic/ui_square_rounded_frame.png
+Assets/Common/Sprites/UI/Generic/ui_square_rounded_outline.png
+Assets/Common/Sprites/UI/Generic/ui_stick_background.png
+Assets/Common/Sprites/UI/Generic/ui_stick_center.png
+Assets/Common/Sprites/UI/Generic/ui_toggle_off.png
+Assets/Common/Sprites/UI/Generic/ui_toggle_off_old.png
+Assets/Common/Sprites/UI/Generic/ui_toggle_on.png
+Assets/Common/Sprites/UI/Generic/ui_toggle_on_old.png
+Assets/Common/Sprites/UI/Generic/ui_window_background.png
+Assets/Common/Sprites/UI/Main Menu/ui_arrow_yellow.png
+Assets/Common/Sprites/UI/Main Menu/ui_characters.png
+Assets/Common/Sprites/UI/Main Menu/ui_logo.png
+Assets/Common/Sprites/UI/Main Menu/ui_menu_background_color.png
+Assets/Common/Sprites/UI/Main Menu/ui_menu_background_color_2.png
+Assets/Common/Sprites/UI/Main Menu/ui_menu_background_color_3.png
+Assets/Common/Sprites/UI/Main Menu/ui_menu_background_pattern.png
+Assets/Common/Sprites/UI/Main Menu/ui_menu_background_pattern_triangle.png
+Assets/Common/Sprites/UI/Main Menu/ui_stage_background.png
+Assets/Common/Sprites/UI/Main Menu/ui_stagel_label.png
+Assets/Common/Sprites/UI/Main Menu/ui_upgrades.png
+Assets/Common/Sprites/UI/Stage/ui_stage_1_preview.png
+Assets/Common/Sprites/UI/Stage/ui_stage_2_preview.png
+Assets/Common/Sprites/UI/Stage/ui_stage_locked_preview.png
+Assets/Common/Sprites/UI/Upgrades/ui_armor_upgrade.png
+Assets/Common/Sprites/UI/Upgrades/ui_circle_shaded.png
+Assets/Common/Sprites/UI/Upgrades/ui_damage_upgrade.png
+Assets/Common/Sprites/UI/Upgrades/ui_food_upgrade.png
+Assets/Common/Sprites/UI/Upgrades/ui_health_upgrade.png
+Assets/Common/Sprites/UI/Upgrades/ui_revive_upgrade.png
+Assets/Common/Sprites/UI/Upgrades/ui_upgrade_background.png
+Assets/Common/Sprites/UI/Upgrades/ui_upgrades_frame.png
+Assets/Common/Sprites/VFX/vfx_black_hole.png
+Assets/Common/Sprites/VFX/vfx_boomerang.png
+Assets/Common/Sprites/VFX/vfx_boulder.png
+Assets/Common/Sprites/VFX/vfx_charge_stripe.png
+Assets/Common/Sprites/VFX/vfx_circle.png
+Assets/Common/Sprites/VFX/vfx_circle_dissolved.png
+Assets/Common/Sprites/VFX/vfx_circle_outlined.png
+Assets/Common/Sprites/VFX/vfx_circle_shaded.png
+Assets/Common/Sprites/VFX/vfx_circle_soft.png
+Assets/Common/Sprites/VFX/vfx_circle_soft_reverse.png
+Assets/Common/Sprites/VFX/vfx_corner_gradient.png
+Assets/Common/Sprites/VFX/vfx_crack.png
+Assets/Common/Sprites/VFX/vfx_dagger.png
+Assets/Common/Sprites/VFX/vfx_dagger_trail.png
+Assets/Common/Sprites/VFX/vfx_earth_spike.png
+Assets/Common/Sprites/VFX/vfx_fireball.png
+Assets/Common/Sprites/VFX/vfx_heal.png
+Assets/Common/Sprites/VFX/vfx_honey_blob.png
+Assets/Common/Sprites/VFX/vfx_honey_drop.png
+Assets/Common/Sprites/VFX/vfx_honey_splatter.png
+Assets/Common/Sprites/VFX/vfx_ice_shard.png
+Assets/Common/Sprites/VFX/vfx_lightning.png
+Assets/Common/Sprites/VFX/vfx_lightning_ball_red.png
+Assets/Common/Sprites/VFX/vfx_lightning_red.png
+Assets/Common/Sprites/VFX/vfx_mace_ball.png
+Assets/Common/Sprites/VFX/vfx_meteor.png
+Assets/Common/Sprites/VFX/vfx_meteorite_reference.png
+Assets/Common/Sprites/VFX/vfx_radial_trail.png
+Assets/Common/Sprites/VFX/vfx_ray.png
+Assets/Common/Sprites/VFX/vfx_ray_small.png
+Assets/Common/Sprites/VFX/vfx_recoiler.png
+Assets/Common/Sprites/VFX/vfx_rune.png
+Assets/Common/Sprites/VFX/vfx_rune_light.png
+Assets/Common/Sprites/VFX/vfx_rusty_sword.png
+Assets/Common/Sprites/VFX/vfx_shade_projectile.png
+Assets/Common/Sprites/VFX/vfx_shade_spiky_projectile.png
+Assets/Common/Sprites/VFX/vfx_shade_wave.png
+Assets/Common/Sprites/VFX/vfx_shadow.png
+Assets/Common/Sprites/VFX/vfx_silver_stake.png
+Assets/Common/Sprites/VFX/vfx_smoke.png
+Assets/Common/Sprites/VFX/vfx_spark_round.png
+Assets/Common/Sprites/VFX/vfx_spike_trap.png
+Assets/Common/Sprites/VFX/vfx_spiky_trail.png
+Assets/Common/Sprites/VFX/vfx_star.png
+Assets/Common/Sprites/VFX/vfx_sun_spark.png
+Assets/Common/Sprites/VFX/vfx_swirl_circle.png
+Assets/Common/Sprites/VFX/vfx_swirl_frame.png
+Assets/Common/Sprites/VFX/vfx_sword_slash.png
+Assets/Common/Sprites/VFX/vfx_sword_wave.png
+Assets/Common/Sprites/VFX/vfx_trap.png
+Assets/Common/Sprites/VFX/vfx_twin_daggers.png
+Assets/Common/Sprites/VFX/vfx_twin_daggers_trail.png
+Assets/Common/Sprites/VFX/vfx_void_sphere.png
+Assets/Common/Sprites/VFX/vfx_void_star.png
+Assets/Common/Sprites/VFX/vfx_wall_shade.png
+Assets/Common/Sprites/VFX/vfx_wall_spike.png
+Assets/Common/Sprites/VFX/vfx_wand_projectile.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/follow_icon.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/follow_icon_show.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/official_icon_about.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/official_icon_character.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/official_icon_character2.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/official_icon_show.png
+Assets/Plugins/ByteGame/com.bytedance.starksdk/Icons/official_icon_show2.png
+
+=== 文本改动（15）===
+Assets/Common/Prefabs/UI/Screens/Stage Complete Screen.prefab
+Assets/Common/Prefabs/UI/Upgrades/Character Item.prefab
+Assets/Common/Prefabs/UI/Upgrades/Lobby Window.prefab
+Assets/Common/Scenes/Game.unity
+Assets/Common/Scenes/Loading Screen.unity
+Assets/Common/Scenes/Main Menu.unity
+Assets/Common/Scriptables/Abilities/Evolution/Void Star Ability Data.asset
+Assets/Common/Scriptables/Abilities/Passive Abilities/Gold Ability Data.asset
+Assets/Common/Scriptables/Abilities/Passive Abilities/Gold Endgame Ability Data.asset
+Assets/Common/Scriptables/Abilities/Passive Abilities/Magnet Ability Data.asset
+Assets/Common/Scriptables/Bossfight Database.asset
+Assets/Common/Scriptables/Characters Database.asset
+Assets/Common/Scriptables/Currencies Database.asset
+Assets/Common/Scriptables/Stages/Stage 1.asset
+Assets/Common/Scripts/UI/RewardAdGoldButton.cs
+ProjectSettings/ProjectSettings.asset
+
+
+=== 追加：造型重绘 + 广告按钮/面板底图（10:30）===
+用户反馈上一版"主角和怪物只换了色、造型没变"，且主菜单「观雪境得馈赠」按钮与左侧金币按钮及其面板底图未换。本轮修正：
+- 主角/怪物真正换造型（程序化 Q 版绘制，非换色）：
+  * 主角 Wizard/Wizard Crimson 8 张 -> Q版披风小勇者（蓝兜帽披风 + 暖橙火把法杖 + 大眼腮红）。
+  * 史莱姆/南瓜/植物/面具/古钟/手/巨兽 -> Q版雪怪（圆滚毛绒+犄角）；蝙蝠/暗影/吸血鬼 -> 雪狼（尖耳+蓬松尾）；水母/虚空/黄蜂 -> 冰晶精灵（菱形水晶+冰翼）；螃蟹/甲虫 -> 冰甲虫；眼怪 -> 冰眼。
+  * 按各 sprite .meta 的帧 rect 逐帧重画，帧数/帧尺寸/图尺寸完全不变，同一角色各帧为同一造型的轻微动作（轮廓风格一致，IOU 校验 0 异常）。
+  * Editor/Enemies 23 张预览图同步重绘为新萌兽造型（512x512 单帧，尺寸不变）。
+- 广告按钮/面板底图：AdSDK/AdSDK/Resources/ 下 20 张图全部换皮；其中 按钮.png/领取按钮.png/侧边栏底板.png/33.png/ima1.png/ima2.png/征途冲破难关cbl.png/逐路闯关奇遇相伴cbl.png 重绘为雪原木牌（冷蓝木纹 + 暖橙毛绒边框），按钮.png 补暖橙播放三角。
+- 验收：Characters 帧尺寸/帧数不变；Stage(含mask) alpha 逐像素一致；广告钩子3文件 + AdSDK 全部13个脚本 diff 为零；Audio/字体/旧词/.meta guid/productName 全部通过。
+- 说明：本轮为响应用户"换造型"要求，Characters 与 Editor 图的 alpha 轮廓随新造型改变（属预期），不再适用上一版"alpha 逐像素一致"条款；帧数/帧尺寸仍严格锁定。
+- 未推送 git（本轮同样未执行任何 git 命令）。
+
+=== 追加：地图发绿排查 + 聚光灯修正（10:38）===
+用户反馈游戏地图仍是草地。排查结论：
+- Assets/Common/Sprites/Stage/Stage 1/ 的 9 张地面图本体已是雪地（back_grass_up 平均 RGB 原[82,134,92]绿 -> 现[113,128,144]冷灰蓝）；
+  Stage 1 地面 prefab（Top/Bottom/Left/Right/各 Corner + Stage 1 Background）引用的正是这 9 张图，tint 全白，且这些图未进入任何 SpriteAtlas。
+- 根因：Unity 编辑器/旧构建仍在使用旧的导入缓存，外部脚本覆盖 PNG 后未 Refresh。已对 281 张换皮 PNG 及 .meta 全量 touch（强制更新 mtime），需在 Unity 里 Assets→Refresh（或重启编辑器/退出 Play 重进）后重新进入游戏才会显示雪地。
+- 另修正真漏项：Assets/Common/Scriptables/Stages/Stage 1.asset 的 spotlightColor 原为黄绿色 {r:0.647,g:1,b:0.29}（叠加在地面上使其发绿），已改冷白蓝 {r:0.72,g:0.88,b:1}。Stage 2 原本已是浅蓝，未动。
+- 说明：本次未新增脚本、未执行 git、未改 .meta guid。
+
+=== 追加：地面真正重绘为雪原（10:44）===
+用户 Refresh 后地图不再绿，但灰蓝棋盘格仍不像雪地（上一轮只是把绿草换色成灰蓝，∧ 草丛/棋盘格结构还在）。
+- 真正重绘 Stage 1 的 9 张地面图（back_grass_*.png）：基于原图亮度重映射为亮白雪面（均色约 [230,240,247]），∧ 草丛->白色雪晶小堆，暖橙火把光点保留；提亮 back_grass_darkest 使 9 块颜色统一，消除棋盘格。
+- alpha 逐像素一致、尺寸不变（拼接结构不动）；已刷新 9 张图及 meta 的 mtime，需 Unity Refresh 后重新进游戏查看。
+- 未执行 git、未改 .meta guid、未新增运行时脚本。
+
+=== 追加：血条/旧词/关卡名/按钮外观（10:54）===
+用户反馈四处问题，逐一修复：
+- 血条不明显：玩家血条填充 ui_progress_small_fill.png 原为橙黄（暖橙光点混淆），重绘为醒目红色渐变；底槽 ui_progress_small.png 改深蓝灰。alpha/尺寸不变。
+- 旧词残留：暂停面板「谷地音效/谷音/离谷」等 + 全工程幽/苔/谷系文案共 40 文件 61 处，按雪原映射全量替换（苔囊→雪囊、苔棘→冰棘、谷途→雪途、幽焰→火把、离谷→离境、拦谷兽→雪原兽等）。全量扫描幽/苔/谷残留=0。
+- 关卡名：Stage 2.asset displayName「落霞幽涧」→「冰封古道」。
+- 按钮外观：cebianBtn 图标 侧边栏(2).png 重绘为冷蓝圆钮+暖橙菜单线（alpha 轮廓不变）；jiliBtn 原本是纯色 Image（无 sprite），已挂雪原木牌 sprite（按钮.png，guid 20e3fe...）并把 tint 改白，使其显示木牌外观。
+- 验收：广告钩子3文件+AdSDK全部脚本 diff=0；Audio/fonts 未动；上述图 alpha/尺寸一致；幽苔谷零残留；.meta guid 不变。已刷新相关文件 mtime，需 Unity Refresh 后查看。
+- 未执行 git、未改 .meta guid、未新增运行时脚本。
+
+=== 追加：侧边栏面板文字与说明图还原（11:00）===
+用户反馈侧边栏面板文字看不清、面板内两张说明图被换坏。
+- 两张说明图 ima1.png / ima2.png（抖音侧边栏操作步骤截图）从备份原样还原（不应作为普通底图重绘）。
+- 面板文字对比度：cebianPanel.prefab 中 4 处 Text 颜色由深青灰 {r:0.09,g:0.24,b:0.30} 改亮白 {r:0.96,g:0.98,b:1}。
+- 主菜单 jiliBtn 文字「观雪境得馈赠」同样提亮（m_fontColor + m_fontColor32 同步）。
+- 已刷新相关文件 mtime，需 Unity Refresh 后查看。未执行 git、未改 .meta guid、未新增脚本。
+
+=== 追加：广告文案(观雾境)与广告面板文字/图标（11:02）===
+关键遗漏修复：此前中文 grep 扫不到用 \uXXXX 转义存储的文案，导致「观雾境得馈赠」一直残留。
+- 全量解码扫描 \uXXXX 转义文案，修正 2 处：AdConfirm.prefab 与 Main Menu.unity 的「观雾境得馈赠」→「观雪境得馈赠」。
+- AdConfirm.prefab 5 处深青灰文字（返回/添加金币/确认/1000/按钮文案）→ 亮白，解决看不清。
+- 广告标识 vd(2).png 播放相机图标重绘为冷蓝底+暖橙播放三角，严格沿用原 alpha 轮廓（尺寸/alpha 一致），清晰醒目。
+- 统一关卡 Boss 名「暮雾蜂后」→「暮雪蜂后」（FogOverlay.cs 为技术脚本名，不改）。
+- 验收：解码后主题旧词零残留；广告钩子3文件+AdSDK全部脚本 diff=0；Audio/fonts、.meta guid 未变；播放图标尺寸/alpha一致。已刷新 mtime，需 Unity Refresh。
+- 未执行 git、未新增脚本。

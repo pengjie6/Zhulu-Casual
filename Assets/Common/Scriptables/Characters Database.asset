@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Characters Database
   m_EditorClassIdentifier: 
   characters:
-  - name: 苔痕旅人
+  - name: 雪绒旅人
     cost: 0
     icon: {fileID: 21300000, guid: 755f8689cc0272545aff1e866ef340e2, type: 3}
     prefab: {fileID: 2921880940271959218, guid: e46276dd75482da438f1ed5734db6950,

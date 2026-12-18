@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 201
   title: 时序凝视者
-  description: 迟滞拦谷兽并追加打击
+  description: 迟滞雪原兽并追加打击
   icon: {fileID: 21300000, guid: 0e8ebf204dcfe9949a467596fabdc98a, type: 3}
   prefab: {fileID: 6046089768498997805, guid: 473f90e1159fc6b409da8240069f7934, type: 3}
   isActiveAbility: 1

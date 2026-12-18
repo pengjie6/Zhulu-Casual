@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 204
   title: 银荆长桩
-  description: 投出多枚苔棘长桩
+  description: 投出多枚冰棘长桩
   icon: {fileID: 21300000, guid: 2185583ed30e543468b82c69c813548f, type: 3}
   prefab: {fileID: 5201831521697468584, guid: 1068f86203714a44b8b4576239130948, type: 3}
   isActiveAbility: 1

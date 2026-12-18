@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Move Speed Ability Data
   m_EditorClassIdentifier: 
   type: 101
-  title: 轻苔靴
-  description: 提升穿谷速度
+  title: 轻雪靴
+  description: 提升穿雪速度
   icon: {fileID: 21300000, guid: 0c964e5ab41c81b4cab78731d89649b6, type: 3}
   prefab: {fileID: 3978403754796854433, guid: d12261c054d3d8b4eb9c812d48a838d0, type: 3}
   isActiveAbility: 0

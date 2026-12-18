@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeType: 3
   icon: {fileID: 21300000, guid: b500287734c36194abb87d59e0cc108c, type: 3}
-  title: 苔囊利刃
+  title: 雪囊利刃
   devStartLevel: -1
   levels:
   - cost: 200
