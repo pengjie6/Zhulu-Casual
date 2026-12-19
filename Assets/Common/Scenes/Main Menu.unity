@@ -152,11 +152,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   adPlatformType: 0
-  AppId: tt5533238ecb43c24f07
+  AppId: tt19036fbe8775ec8807
   videoAdIdList:
-  - 3bdb9sfmiijum8f4v9
+  - 1a1slxsfssc2jdi938
   interAdIdList:
-  - 9nkrtd0phik28fei18
+  - 1lsrki3u9lqh2k4rqg
 --- !u!4 &53527176
 Transform:
   m_ObjectHideFlags: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8349056, g: 1, b: 0.9844617, a: 1}
+  m_Color: {r: 0.12, g: 0.17, b: 0.3, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -778,7 +778,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: f723edbb5b8ee6b439aba825280b5658,
+      objectReference: {fileID: 21300000, guid: e48b3f6ac7b93214eb10fae1ba5d3524,
         type: 3}
     - target: {fileID: 8793823573447025109, guid: 45c5541ea8cbd194f8138524693fa094,
         type: 3}
@@ -1091,7 +1091,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 577de7411925ce647b687ec305efcc8a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 01eda3ab601b46bba8aadfa8d8be24c2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1430,7 +1430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u89C2\u96FE\u5883\u5F97\u9988\u8D60"
+  m_text: "\u770B\u5E7F\u544A\u9886\u91D1\u5E01"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: -1362382178054292002, guid: 781095ea128f1d64884a9fd28a6cead2,
@@ -1440,8 +1440,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283186455
-  m_fontColor: {r: 0.09, g: 0.24, b: 0.3, a: 1}
+    rgba: 4283224575
+  m_fontColor: {r: 1, g: 0.82, b: 0.3, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

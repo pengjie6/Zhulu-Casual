@@ -116,6 +116,13 @@ public class AdConfirm : MonoBehaviour
     private void OnAdError(string errorMessage)
     {
         Debug.LogError($"广告播放失败: {errorMessage}");
+
+        // 用户中途主动关闭广告属于正常操作，不是故障，静默返回不弹提示框
+        if (errorMessage == "广告未看完")
+        {
+            return;
+        }
+
         // 加载 AdError 预制体
         GameObject adErrorPrefab = Resources.Load<GameObject>("AdError");
         if (adErrorPrefab != null)
