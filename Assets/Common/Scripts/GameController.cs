@@ -73,7 +73,12 @@ namespace OctoberStudio
                 //Gold.Deposit(1000);
             }
 
-            EasingManager.DoAfter(0.1f, () => Music = AudioManager.AudioDatabase.Music.Play(true));
+            EasingManager.DoAfter(0.1f, () =>
+            {
+                if (AudioManager == null || AudioManager.AudioDatabase == null || AudioManager.AudioDatabase.Music == null) return;
+
+                Music = AudioManager.AudioDatabase.Music.Play(true);
+            });
         }
 
         public static void RegisterInputManager(IInputManager inputManager)
@@ -157,18 +162,22 @@ namespace OctoberStudio
             }
         }
 
-        private void OnApplicationFocus(bool focus)
-        {
+    private void OnApplicationFocus(bool focus)
+    {
 #if UNITY_WEBGL && !UNITY_EDITOR
-            if (focus) { 
-                EasingManager.DoAfter(0.1f, () => { 
-                    if (!Music.isPlaying)
-                    {
-                        Music = AudioManager.AudioDatabase.Music.Play(true);
-                    }
-                });
-            } 
-#endif
+        if (focus) {
+            // 开发者工具在启动阶段会触发焦点事件，此时 Start 里的音乐赋值协程可能还没执行，
+            // Music 为 null，直接访问 isPlaying 会抛 NullReferenceException。
+            EasingManager.DoAfter(0.1f, () => {
+                if (Music == null || !Music.isPlaying)
+                {
+                    if (AudioManager == null || AudioManager.AudioDatabase == null || AudioManager.AudioDatabase.Music == null) return;
+
+                    Music = AudioManager.AudioDatabase.Music.Play(true);
+                }
+            });
         }
+#endif
+    }
     }
 }

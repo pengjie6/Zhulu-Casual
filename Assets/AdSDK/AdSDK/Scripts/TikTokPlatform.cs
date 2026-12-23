@@ -13,16 +13,6 @@ using TTSDK.UNBridgeLib.LitJson;
  */
 public class TikTokPlatform : IAdPlatform
 {
-    /// <summary>
-    /// 是否向第三方（ecpm.xxhygames.com）上报 openid/机型等数据做 ECPM 与转化回传。
-    /// 默认关闭：上面报会把用户信息发到外部服务器，抖音审核和隐私政策里必须申报，
-    /// 确认是自己的后台、且已在上架材料里写明后再改成 true。
-    /// </summary>
-    public static bool EnableRemoteTracking = false;
-
-    // 小游戏ID
-    private readonly string miniAppid;
-
     // 激励视频
     private TTRewardedVideoAd rewardedVideoAd = null;
     private string videoAdId = "";
@@ -40,39 +30,10 @@ public class TikTokPlatform : IAdPlatform
     private Action onInterClose;
     private Action<string> onInterFail;
 
-    // 埋点
-    private readonly string ecpmURL = "https://ecpm.xxhygames.com/openid/openlog/insertlog";  // ECPM后台地址
-    private readonly string conversionURL = "https://analytics.oceanengine.com/api/v2/conversion";   // 巨量引擎API接口
-
-    private TTSystemInfo systemInfo;
-
     public TikTokPlatform(string appId, string videoAdId, string interAdId)
     {
-        this.miniAppid = appId ?? "";
         this.videoAdId = videoAdId;
         this.interAdId = interAdId;
-        if (string.IsNullOrEmpty(this.miniAppid))
-        {
-            // AppID 只用于 ECPM/转化回传，广告本身按广告位 ID 播放，不影响收益流程。
-            Debug.Log("[抖音广告] 未填写小游戏 AppID，广告可正常播放，仅埋点上报不可用");
-        }
-        else if (EnableRemoteTracking && !this.miniAppid.EndsWith("07"))
-        {
-            // 只有开启回传时才需要 AppID 格式校验，否则这条警告纯属噪音
-            Debug.LogWarning($"[抖音广告] AppID「{this.miniAppid}」格式可能不匹配回传接口，广告播放不受影响");
-        }
-
-        if (EnableRemoteTracking)
-        {
-            try
-            {
-                this.Login();
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"[抖音广告] 埋点初始化失败（不影响广告）：{e.Message}");
-            }
-        }
 
         // 编辑器里 TT 接口是 mock，可能直接抛异常；真机上按正常流程创建。
         try
@@ -208,10 +169,8 @@ public class TikTokPlatform : IAdPlatform
             // 2.重新创建新的广告实例
             try { this.CreateInterstitialAd(); }
             catch (Exception e) { Debug.LogWarning($"[抖音广告] 预创建插屏失败：{e.Message}"); }
-            // 3.发送埋点
-            this.SendGameAddiction();
 
-            // 4.通知调用方（例如：看完广告后复活）
+            // 3.通知调用方（例如：看完广告后复活）
             close?.Invoke();
         };
         interAdIns.OnLoad += () => Debug.Log("插屏广告加载完成");
@@ -322,7 +281,6 @@ public class TikTokPlatform : IAdPlatform
             if (ended)
             {
                 success?.Invoke();
-                this.SendGameAddiction();
             }
             else
             {
@@ -355,215 +313,8 @@ public class TikTokPlatform : IAdPlatform
     #endregion
 
 
-    #region 埋点
+    #region 分享
 
-    private void Login()
-    {
-        // 1.获取系统信息
-        systemInfo = TT.GetSystemInfo();
-        if (systemInfo?.system == null)
-            return;
-
-        // 2.登录-获取临时登录凭证 
-        TT.Login(this.onLoginSuccess, (errMsg) =>
-        {
-            Debug.LogError("登录失败:" + errMsg);
-        }, true);
-        // 3.初始化埋点
-        this.InitMaidian();
-    }
-
-    private void onLoginSuccess(string code, string anonymousCode, bool isLogin)
-    {
-        // 2.1获取用户的基本信息
-        TT.GetUserInfo((ref TTUserInfo scUserInfo) => this.onGetUserInfo(ref scUserInfo, code, anonymousCode),
-            (msg) =>
-            {
-                Debug.LogError($"用户信息获取失败: {msg}");
-            });
-    }
-
-    private void onGetUserInfo(ref TTUserInfo scUserInfo, string code, string anonymousCode)
-    {
-        // 2.2向ECPM后台上传设备信息
-        Debug.Log(scUserInfo);
-        AdManager.Instance.StartCoroutine(this.SendOpenIdLog(
-            miniAppid, scUserInfo.nickName, code, anonymousCode, systemInfo, (success, res) =>
-            {
-                if (success && res.d != null && res.d.user != null && !string.IsNullOrEmpty(res.d.user.openid))
-                {
-                    string useropenid = res.d.user.openid;
-                    Debug.Log("openidlog==succ== " + res);
-                    string currentDate = DateTime.UtcNow.ToString("o");
-                    PlayerPrefs.SetString(miniAppid + TT.GetSystemInfo().model, currentDate);
-                }
-                else
-                {
-                    Debug.Log("openidlog==fail== " + res);
-                }
-            }));
-    }
-
-    private IEnumerator SendOpenIdLog(string appid, string nickName, string code, string anonymousCode, TTSystemInfo sysinfores, Action<bool, OpenIdResponse> callback)
-    {
-        var query = $"?appid={Uri.EscapeDataString(appid)}" +
-                    $"&nickName={Uri.EscapeDataString(nickName)}" +
-                    $"&code={Uri.EscapeDataString(code)}" +
-                    $"&anonymousCode={Uri.EscapeDataString(anonymousCode)}" +
-                    $"&system={Uri.EscapeDataString(sysinfores.system)}" +
-                    $"&platform={Uri.EscapeDataString(sysinfores.platform)}" +
-                    $"&brand={Uri.EscapeDataString(sysinfores.brand)}" +
-                    $"&modelx={Uri.EscapeDataString(sysinfores.model)}" +
-                    $"&version={Uri.EscapeDataString(sysinfores.ttVersion)}" +
-                    $"&SDKVersion={Uri.EscapeDataString(sysinfores.sdkVersion)}" +
-                    $"&appName={Uri.EscapeDataString(sysinfores.hostName)}";
-
-        var www = UnityWebRequest.Get(this.ecpmURL + query);
-        yield return www.SendWebRequest();
-        if (www.result == UnityWebRequest.Result.ConnectionError || www.result == UnityWebRequest.Result.ProtocolError)
-        {
-            Debug.Log("openidlog==fail== " + www.error);
-            callback(false, null);
-        }
-        else
-        {
-            try
-            {
-                var response = JsonUtility.FromJson<OpenIdResponse>(www.downloadHandler.text);
-                callback(true, response);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError("SendOpenIdLog ERROR：" + ex.Message);
-                callback(false, null);
-            }
-        }
-    }
-
-    private void InitMaidian()
-    {
-        // 3.1获取小游戏启动时的参数
-        var launchOptions = TT.GetLaunchOptionsSync();
-        Debug.Log($"小游戏启动参数: {launchOptions}");
-        if (launchOptions == null || launchOptions.Query == null || !launchOptions.Query.ContainsKey("ad_params"))
-        {
-            Debug.LogWarning($"小游戏:{miniAppid}没添加埋点参数");
-            return;
-        }
-
-        string decodedString = Uri.UnescapeDataString(launchOptions.Query["ad_params"]);
-        AdParamsData jsonval = JsonUtility.FromJson<AdParamsData>(decodedString);
-        string clickid = jsonval?.log_extra?.clickid;
-        if (string.IsNullOrEmpty(clickid))
-        {
-            Debug.LogWarning($"小游戏:{miniAppid}没点击事件埋点");
-            return;
-        }
-
-        Debug.Log($"clickid: {clickid}");
-        PlayerPrefs.SetString(miniAppid + "ClickId", clickid);
-        if (!CanClaimReward(miniAppid + "Active"))
-        {
-            Debug.LogWarning($"小游戏:{miniAppid}奖励已领取，无法重复领取");
-            return;
-        }
-
-        // 3.2 API上报激活数据
-        long timenow = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        AdManager.Instance.StartCoroutine(SendConversionRequest(
-            "active", clickid, timenow,
-            (success, response) =>
-            {
-                Debug.Log($"激活埋点事件==={(success ? "success" : "fail")}");
-                Debug.Log($"激活结果={response}");
-            }
-        ));
-        string currentDate = DateTime.UtcNow.ToString("o");
-        PlayerPrefs.SetString(miniAppid + "Active", currentDate);
-    }
-
-    /*是否允许领取奖励*/
-    private bool CanClaimReward(string key)
-    {
-        string lastClaimDateStr = PlayerPrefs.GetString(miniAppid + key);
-        if (string.IsNullOrEmpty(lastClaimDateStr))
-        {
-            return true;
-        }
-
-        if (!DateTime.TryParse(lastClaimDateStr, out DateTime lastClaimDate))
-        {
-            return true;
-        }
-        DateTime oneMonthAgo = DateTime.Now.AddMonths(-1);
-        return lastClaimDate < oneMonthAgo;
-    }
-
-    /// <summary>
-    /// API上报关键行为
-    /// </summary>
-    private void SendGameAddiction()
-    {
-        string clickid = PlayerPrefs.GetString(miniAppid + "ClickId");
-        if (string.IsNullOrEmpty(clickid))
-        {
-            Debug.LogWarning($"小游戏:{miniAppid}没点击事件埋点");
-            return;
-        }
-
-        long timenow = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        AdManager.Instance.StartCoroutine(SendConversionRequest(
-                "game_addiction", clickid, timenow,
-                (success, response) =>
-                {
-                    Debug.Log($"埋点事件===={(success ? "success" : "fail")}");
-                    Debug.Log($"关键行为结果={response}");
-                }
-            ));
-        Debug.Log("已触发激活埋点");
-    }
-
-    /// <summary>
-    /// 转化回传 API
-    /// </summary>
-    /// <param name="eventType">回传的事件：</param>
-    /// <param name="clickid">clickid 参数</param>
-    /// <param name="timestamp">事件发生的毫秒级时间戳</param>
-    /// <param name="callback"></param>
-    /// https://event-manager.oceanengine.com/docs/8650/app_api_docs
-    /// <returns></returns>
-    public IEnumerator SendConversionRequest(string eventType, string clickid, long timestamp, Action<bool, string> callback)
-    {
-        var data = new ConversionData
-        {
-            event_type = eventType,
-            context = new Context { ad = new Ad { callback = clickid } },
-            timestamp = timestamp
-        };
-
-        string json = JsonUtility.ToJson(data);
-        byte[] postData = System.Text.Encoding.UTF8.GetBytes(json);
-
-        Dictionary<string, string> headers = new Dictionary<string, string>();
-        headers.Add("Content-Type", "application/json");
-
-        using var www = new UnityWebRequest(conversionURL, "POST");
-        www.uploadHandler = new UploadHandlerRaw(postData);
-        www.downloadHandler = new DownloadHandlerBuffer();
-        foreach (var header in headers)
-        {
-            www.SetRequestHeader(header.Key, header.Value);
-        }
-        yield return www.SendWebRequest();
-        if (www.result == UnityWebRequest.Result.ConnectionError || www.result == UnityWebRequest.Result.ProtocolError)
-        {
-            callback(false, www.error);
-        }
-        else
-        {
-            callback(true, www.downloadHandler.text);
-        }
-    }
     public override void ShareGame(Action<bool> callBack)
     {
         // 通用分享
